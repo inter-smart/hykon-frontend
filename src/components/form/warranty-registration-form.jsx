@@ -840,14 +840,25 @@ function FormBlock({ item, form, isSubmitting, extraDisabled }) {
               </SelectContent>
             </Select>
           ) : item.type === "date" ? (
-            <Input
-              {...field}
-              type="date"
-              max={new Date().toISOString().split("T")[0]}
-              placeholder={item.placeholder}
-              className={cn(inputClasses, "date-input [color-scheme:dark]")}
-              disabled={isSubmitting || extraDisabled}
-            />
+            <div className="relative w-full">
+              <Input
+                {...field}
+                type="date"
+                max={new Date().toISOString().split("T")[0]}
+                placeholder={item.placeholder}
+                className={cn(
+                  inputClasses,
+                  "date-input [color-scheme:dark]",
+                  !field.value && "[&::-webkit-datetime-edit]:opacity-0",
+                )}
+                disabled={isSubmitting || extraDisabled}
+              />
+              {!field.value && (
+                <span className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-white text-[10px] md:text-[10px] xl:text-[12px] 2xl:text-[13px] 3xl:text-[16px] leading-none font-normal">
+                  {item.placeholder}
+                </span>
+              )}
+            </div>
           ) : (
             <Input
               {...field}

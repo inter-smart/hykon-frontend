@@ -449,11 +449,17 @@ function FormBlock({ item, form, isSubmitting }) {
               <Input
                 {...field}
                 type="date"
+                onClick={(e) => {
+                  try {
+                    e.currentTarget.showPicker?.();
+                  } catch {}
+                }}
                 max={item.max ?? new Date().toISOString().split("T")[0]}
                 placeholder={item.placeholder}
                 className={cn(
                   inputClasses,
                   "date-input [color-scheme:dark]",
+                  "cursor-pointer",
                   !field.value && "[&::-webkit-datetime-edit]:opacity-0",
                 )}
                 disabled={isSubmitting}

@@ -112,14 +112,14 @@ export default function BlogDetailSection({ data }) {
           <div className="clear-both" />
           <div className="w-full my-8 xl:mt-10.5 xl:mb-9.5 2xl:mt-13.5 2xl:mb-12 3xl:mt-17.5 3xl:mb-15">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 xl:gap-5 2xl:gap-6.25 3xl:gap-7.5">
-              {data?.media?.gallery?.map((item, index) => (
+              {data?.galleries?.map((item, index) => (
                 <div
                   key={index}
                   className="aspect-[845/460] overflow-hidden rounded-[6px] sm:rounded-[8px] xl:rounded-[11px] 2xl:rounded-[14px] 3xl:rounded-[18px]"
                 >
                   <Image
-                    src={item.path}
-                    alt={item.alt}
+                    src={item?.media?.path}
+                    alt={item?.media?.alt}
                     width={845}
                     height={460}
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
